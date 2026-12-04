@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderPlan - Travel Itinerary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="openPage('home')">✈️ WanderPlan</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="openPage('home')">Home</a></li>
+            <li><a href="#" onclick="openPage('destinations')">Destinations</a></li>
+            <li><a href="#" onclick="openPage('planner')">Planner</a></li>
+            <li><a href="#" onclick="openPage('checklist')">Checklist</a></li>
+            <li><a href="#" onclick="openPage('reviews')">Reviews</a></li>
+            <li><a href="#" onclick="openPage('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div id="home" class="page" style="display: block;">
+        <header class="hero">
+            <h1>Plan Your Dream Trip</h1>
+            <p>Organize your daily destinations, timings, and travel essentials in one simple place.</p>
+            <button class="hero-btn" onclick="openPage('planner')">Start Planning →</button>
+        </header>
+
+        <section class="container">
+            <h2 class="section-title">What You Can Do Here</h2>
+            <p class="section-subtitle">Click on any box or top menu link to open that page.</p>
+
+            <div class="card-row">
+                <div class="info-card" onclick="openPage('destinations')">
+                    <h3>🗺️ Explore Destinations</h3>
+                    <p>Check popular 3-day trip ideas for Manali, Jaipur, and Goa.</p>
+                </div>
+
+                <div class="info-card" onclick="openPage('planner')">
+                    <h3>📅 Day-by-Day Planner</h3>
+                    <p>Add your travel spots with time and mark them visited.</p>
+                </div>
+
+                <div class="info-card" onclick="openPage('checklist')">
+                    <h3>🎒 Packing Checklist</h3>
+                    <p>Keep track of important travel items before you leave.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="destinations" class="page">
+        <section class="container">
+            <h2 class="section-title">Popular Trip Ideas</h2>
+            <p class="section-subtitle">Top weekend getaways with suggested highlights.</p>
+
+            <div class="card-row">
+                <div class="dest-card">
+                    <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80" alt="Manali">
+                    <div class="dest-body">
+                        <span class="tag">3 Days • ₹8,000</span>
+                        <h3>🏔️ Manali, Himachal</h3>
+                        <p>Solang Valley snow point, Old Manali cafes, Hidimba Temple, and Mall Road walk.</p>
+                    </div>
+                </div>
+
+                <div class="dest-card">
+                    <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=600&q=80" alt="Jaipur">
+                    <div class="dest-body">
+                        <span class="tag">3 Days • ₹6,500</span>
+                        <h3>🏰 Jaipur, Rajasthan</h3>
+                        <p>Amber Fort, Hawa Mahal sunrise, Johari Bazaar shopping, and Rajasthani thali.</p>
+                    </div>
+                </div>
+
+                <div class="dest-card">
+                    <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=600&q=80" alt="Goa">
+                    <div class="dest-body">
+                        <span class="tag">4 Days • ₹12,000</span>
+                        <h3>🏖️ North & South Goa</h3>
+                        <p>Baga & Palolem beaches, Fort Aguada sunset, water sports, and beach shacks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="planner" class="page">
+        <section class="container">
+            <h2 class="section-title">Day-by-Day Itinerary</h2>
+            <p class="section-subtitle">Add your plans below. Click on any card to mark it visited.</p>
+
+            <div class="form-box">
+                <select id="day">
+                    <option value="Day 1">Day 1</option>
+                    <option value="Day 2">Day 2</option>
+                    <option value="Day 3">Day 3</option>
+                    <option value="Day 4">Day 4</option>
+                </select>
+
+                <input type="time" id="time" value="10:00">
+
+                <input type="text" id="place" placeholder="Enter place or activity (e.g., Hawa Mahal)">
+
+                <button onclick="addPlan()" class="btn">+ Add</button>
+            </div>
+
+            <div id="planList">
+                <div class="plan-card" onclick="markDone(this)">
+                    <div>
+                        <span class="tag">Day 1</span>
+                        <span class="time">09:30</span>
+                        <h3>Hotel Check-in & Breakfast</h3>
+                    </div>
+                    <span class="tick">✔</span>
+                </div>
+
+                <div class="plan-card" onclick="markDone(this)">
+                    <div>
+                        <span class="tag">Day 1</span>
+                        <span class="time">15:00</span>
+                        <h3>City Heritage Walk & Local Market</h3>
+                    </div>
+                    <span class="tick">✔</span>
+                </div>
+
+                <div class="plan-card" onclick="markDone(this)">
+                    <div>
+                        <span class="tag">Day 2</span>
+                        <span class="time">11:00</span>
+                        <h3>Hilltop Viewpoint & Sunset Point</h3>
+                    </div>
+                    <span class="tick">✔</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="checklist" class="page">
+        <section class="container">
+            <h2 class="section-title">Travel Checklist</h2>
+            <p class="section-subtitle">Click on an item to strike it off before your trip.</p>
+
+            <div class="checklist-row">
+                <div class="check-item" onclick="markDone(this)">🪪 ID Proof & Tickets</div>
+                <div class="check-item" onclick="markDone(this)">🔌 Charger & Power Bank</div>
+                <div class="check-item" onclick="markDone(this)">💊 Basic Medicines</div>
+                <div class="check-item" onclick="markDone(this)">👟 Comfortable Shoes</div>
+                <div class="check-item" onclick="markDone(this)">🕶️ Sunglasses & Sunscreen</div>
+                <div class="check-item" onclick="markDone(this)">💧 Water Bottle</div>
+            </div>
+        </section>
+    </div>
+
+    <div id="reviews" class="page">
+        <section class="container">
+            <h2 class="section-title">Traveler Reviews & Feedback</h2>
+            <p class="section-subtitle">Read traveler experiences and post your own review.</p>
+
+            <div id="reviewList" class="card-row">
+                <div class="review-card">
+                    <p class="stars">⭐⭐⭐⭐⭐</p>
+                    <p>"The Manali 3-day plan saved us so much time! Everything was super organized."</p>
+                    <h4>— Aarav Sharma</h4>
+                </div>
+
+                <div class="review-card">
+                    <p class="stars">⭐⭐⭐⭐⭐</p>
+                    <p>"Loved using the checklist and itinerary planner during our Jaipur family trip."</p>
+                    <h4>— Priya Verma</h4>
+                </div>
+
+                <div class="review-card">
+                    <p class="stars">⭐⭐⭐⭐</p>
+                    <p>"Very simple and clean website. Helped our group keep track of all Goa spots."</p>
+                    <h4>— Rohan Mehta</h4>
+                </div>
+            </div>
+
+            <div class="box">
+                <h3>Leave Your Feedback</h3>
+                <input type="text" id="revName" placeholder="Your Name">
+                <select id="revRating">
+                    <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (5/5)</option>
+                    <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (4/5)</option>
+                    <option value="⭐⭐⭐">⭐⭐⭐ (3/5)</option>
+                </select>
+                <textarea id="revText" rows="3" placeholder="Write your feedback here..."></textarea>
+                <button onclick="addReview()" class="btn">Post Review</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="contact" class="page">
+        <section class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Have a question? Send us a message below.</p>
+
+            <div class="contact-row">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>📍 <strong>Address:</strong> 24 MG Road, New Delhi, India</p>
+                    <p>📞 <strong>Phone:</strong> +91 98765 43210</p>
+                    <p>✉️ <strong>Email:</strong> hello@wanderplan.in</p>
+                    <p>🕒 <strong>Hours:</strong> Mon – Sat (9:00 AM – 7:00 PM)</p>
+                </div>
+
+                <div class="contact-form">
+                    <input type="text" id="conName" placeholder="Your Full Name">
+                    <input type="email" id="conEmail" placeholder="Your Email">
+                    <textarea id="conMsg" rows="4" placeholder="Your Message..."></textarea>
+                    <button onclick="sendMessage()" class="btn">Send Message</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-row">
+            <div class="footer-col">
+                <h3>✈️ WanderPlan</h3>
+                <p>Your simple travel itinerary and trip checklist partner for stress-free vacations.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="openPage('home')">Home</a></li>
+                    <li><a href="#" onclick="openPage('destinations')">Destinations</a></li>
+                    <li><a href="#" onclick="openPage('planner')">Planner</a></li>
+                    <li><a href="#" onclick="openPage('reviews')">Reviews</a></li>
+                    <li><a href="#" onclick="openPage('contact')">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Support</h4>
+                <p>Instagram: @wanderplan.trips</p>
+                <p>Email: hello@wanderplan.in</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 WanderPlan Travel Itinerary. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
